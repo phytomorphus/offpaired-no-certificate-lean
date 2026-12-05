@@ -1,0 +1,23 @@
+name = "offpaired-no-certificate-lean"
+version = "0.1.0"
+defaultTargets = ["OffPaired"]
+allowNonModules = true
+
+# Same Mathlib revision as upstream hodge-computer/sextics (formal/lean).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Upstream definitions (HodgeComputer.Verify, HodgeComputer.Sextic), pinned to the commit
+# we checked against. Not vendored: fetched from upstream by Lake.
+[[require]]
+name = "HodgeTestbed"
+git = "https://github.com/hodge-computer/sextics.git"
+rev = "1b9680b1500999f25ed9492d06b08ae03cf8a6b7"
+subDir = "formal/lean"
+
+[[lean_lib]]
+name = "OffPaired"
+roots = []
+globs = ["OffPaired.+"]
